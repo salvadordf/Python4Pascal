@@ -112,6 +112,11 @@ type
       /// <summary>
       /// <para>Return the name of func if it is a function, class or instance
       /// object, else the name of funcs type.</para>
+      /// <para>For a Python function or method, the returned pointer refers to
+      /// the function's name and must not be retained across operations that
+      /// may change that name. In the free-threaded build, copy the string
+      /// before detaching the thread state or executing Python code if the
+      /// name may be modified concurrently.</para>
       /// </summary>
       class function GetFuncName(const func: IPyObject): string;
       /// <summary>

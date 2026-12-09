@@ -393,7 +393,7 @@ type
       /// <summary>
       /// <para>Use environment variables?</para>
       /// <para>If False, ignore the environment variables.</para>
-      /// <para>Set to False by the -E environment variable.</para>
+      /// <para>Set to False by the -E command-line option.</para>
       /// <para>Default: True in Python config and False in isolated
       /// config.</para>
       /// </summary>

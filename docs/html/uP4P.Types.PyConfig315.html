@@ -349,7 +349,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- Use environment variables? If equals to zero, ignore the environment variables. Set to 0 by the -E environment variable. Default: 1 in Python config and 0 in isolated config. </p>
+ Use environment variables? If equals to zero, ignore the environment variables. Set to 0 by the -E command-line option. Default: 1 in Python config and 0 in isolated config. </p>
 </td></tr>
 </table>
 <table class="detail visibility-public wide_list">
@@ -793,7 +793,7 @@ privilege SeLockMemoryPrivilege is not held by the user.</pre>
 </tr>
 <tr><td colspan="2">
 <p>
- If equals to zero, Py_RunMain() prepends a potentially unsafe path to sys.path at startup: If argv[0] is equal to L&quot;-m&quot; (python -m module), prepend the current working directory. If running a script (python script.py), prepend the script's directory. If it's a symbolic link, resolve symbolic links. Otherwise (python -c code and python), prepend an empty string, which means the current working directory. Set to 1 by the -P command line option and the PYTHONSAFEPATH environment variable. Default: 0 in Python config, 1 in isolated config. Added in version 3.11. </p>
+ If equals to zero, TPy.RunMain() prepends a potentially unsafe :data:sys._path0 to :data:sys.path at startup: If argv[0] is equal to L&quot;-m&quot; (python -m module), prepend the current working directory. If running a script (python script.py), prepend the script's directory. If it's a symbolic link, resolve symbolic links. Otherwise (python -c code and python), prepend an empty string, which means the current working directory. Set to 1 by the -P command line option and the PYTHONSAFEPATH environment variable. Default: 0 in Python config, 1 in isolated config. Added in version 3.11. </p>
 </td></tr>
 </table>
 <table class="detail visibility-public wide_list">
@@ -851,7 +851,7 @@ privilege SeLockMemoryPrivilege is not held by the user.</pre>
 </tr>
 <tr><td colspan="2">
 <p>
- Controls lazy import behavior. A value of -1 keeps the default behaviour, where only imports marked with the lazy keyword are lazy. A value of 1 makes every import lazy. 0 is rejected. Configured by the -X lazy_imports command line option or the PYTHON_LAZY_IMPORTS environment variable. Default: -1. Added in version 3.15. </p>
+ Controls lazy import behavior. A value of -1 selects the default behavior, which respects lazy and module.__lazy_modules__. A value of 1 makes eligible module-scope imports lazy by default. The lazy import restrictions apply in both modes. A value of 0 is invalid. Configured by the -X lazy_imports command line option or the PYTHON_LAZY_IMPORTS environment variable. Default: -1. Added in version 3.15. </p>
 </td></tr>
 </table>
 <table class="detail visibility-public wide_list">

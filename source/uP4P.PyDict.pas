@@ -240,12 +240,13 @@ type
       /// </summary>
       class function Contains(const p: IPyObject; const key: string): integer; overload;
       /// <summary>
-      /// <para>This is the same as TPyDict.Merge(a, b, 1), and is similar to
-      /// a.update(b) in Python except that TPyDict.Update() doesn't fall back
-      /// to the iterating over a sequence of key value pairs if the second
-      /// argument has no "keys" attribute. Return True on success or False if
-      /// an exception was raised.</para>
-      /// <para>Note In the free-threaded build, when b is a dict (with the
+      /// <para>This is the same as PyDict_Merge(a, b, 1) in C.</para>
+      /// <para>Similar to a.update(b) in Python, except that this function
+      /// does not fall back to the iterating over a sequence of key-value
+      /// pairs if b is not a mapping. Use PyDict_MergeFromSeq2() for this
+      /// case.</para>
+      /// <para>Return 0 on success or -1 if an exception was raised.</para>
+      /// <para>Note: In the free-threaded build, when b is a dict (with the
       /// standard iterator), both a and b are locked for the duration of the
       /// operation. When b is a non-dict mapping, only a is locked; b may be
       /// concurrently modified by another thread.</para>

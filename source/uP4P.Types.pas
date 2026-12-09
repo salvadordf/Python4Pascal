@@ -2394,7 +2394,7 @@ type
     /// <summary>
     /// Use environment variables?
     /// If equals to zero, ignore the environment variables.
-    /// Set to 0 by the -E environment variable.
+    /// Set to 0 by the -E command-line option.
     /// Default: 1 in Python config and 0 in isolated config.
     /// </summary>
     use_environment          : integer;
@@ -2728,7 +2728,7 @@ type
     /// </summary>
     use_frozen_modules       : integer;
     /// <summary>
-    /// If equals to zero, Py_RunMain() prepends a potentially unsafe path to sys.path at startup:
+    /// If equals to zero, TPy.RunMain() prepends a potentially unsafe :data:sys._path0 to :data:sys.path at startup:
     /// If argv[0] is equal to L"-m" (python -m module), prepend the current working directory.
     /// If running a script (python script.py), prepend the script's directory. If it's a symbolic link, resolve symbolic links.
     /// Otherwise (python -c code and python), prepend an empty string, which means the current working directory.
@@ -2803,9 +2803,9 @@ type
     {$ENDIF}
     /// <summary>
     /// Controls lazy import behavior.
-    /// A value of -1 keeps the default behaviour, where only imports marked
-    /// with the lazy keyword are lazy. A value of 1 makes every import lazy.
-    /// 0 is rejected.
+    /// A value of -1 selects the default behavior, which respects lazy and module.__lazy_modules__.
+    /// A value of 1 makes eligible module-scope imports lazy by default. The lazy import restrictions apply in both modes.
+    /// A value of 0 is invalid.
     /// Configured by the -X lazy_imports command line option or the
     /// PYTHON_LAZY_IMPORTS environment variable.
     /// Default: -1.
@@ -3992,11 +3992,12 @@ type
   /// </remarks>
   PyImport_LazyImportsMode = (
     /// <summary>
-    /// Respect the lazy keyword in source code. This is the default mode.
+    /// Respect lazy and module.__lazy_modules__. This is the default mode.
     /// </summary>
     PyImport_LAZY_NORMAL,
     /// <summary>
-    /// Make all imports lazy by default.
+    /// Make eligible module-scope imports lazy by default. See the lazy import
+    /// restrictions.
     /// </summary>
     PyImport_LAZY_ALL
   );

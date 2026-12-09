@@ -63,6 +63,10 @@ type
       /// function object op. It can be nil.</para>
       /// <para>This is normally a string containing the module name, but can
       /// be set to any other object by Python code.</para>
+      /// <para>In the free-threaded build, if the attribute may be modified
+      /// concurrently, convert the borrowed reference to a strong reference
+      /// with TPy.XNewRef() immediately, before calling any other Python API.
+      /// The same applies to YPyFunction.GET_MODULE().</para>
       /// </summary>
       class function GetModule(const op: IPyObject): IPyObject;
       /// <summary>

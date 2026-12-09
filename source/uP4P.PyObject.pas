@@ -181,7 +181,7 @@ type
       /// <para>If cls has a __subclasscheck__() method, it will be called to
       /// determine the subclass status as described in PEP 3119. Otherwise,
       /// derived is a subclass of cls if it is a direct or indirect subclass,
-      /// i.e. contained in cls.__mro__.</para>
+      /// i.e. if cls is contained in derived.__mro__.</para>
       /// <para>Normally only class objects, i.e. instances of type or a
       /// derived class, are considered classes. However, objects can override
       /// this by having a __bases__ attribute (which must be a tuple of base
@@ -194,7 +194,7 @@ type
       /// <para>This function may also be called to get the __dict__ of this
       /// object. Pass nil for context when calling it. Since this function may
       /// need to allocate memory for the dictionary, it may be more efficient
-      /// to call PyObject_GetAttr() when accessing an attribute on the
+      /// to call TPyObject.GetAttr() when accessing an attribute on the
       /// object.</para>
       /// <para>On failure, returns nil with an exception set.</para>
       /// <para>Added in version 3.3.</para>

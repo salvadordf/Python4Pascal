@@ -81,7 +81,7 @@ type
       /// </summary>
       class function  GetGenerator(const frame: IPyObject): IPyObject;
       /// <summary>
-      /// <para>Returns -1 if frame.f_lasti is None.</para>
+      /// <para>Get the frame's f_lasti attribute.</para>
       /// <para>Added in version 3.11.</para>
       /// </summary>
       class function  GetLasti(const frame: IPyObject): integer;

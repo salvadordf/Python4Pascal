@@ -2188,11 +2188,19 @@ body { margin: 0.5em; }
 <p>
 
 
-<p>Get a string configuration option as string.
+<p>Get a string configuration option as a string.
 
-<p>Set aValue, and return True on success.
+<p></p>
 
-<p>Set an error in config and return False on error.
+<pre class="preformatted">
+- Set aValue, and return True on success.
+- Set an error in config and return False on error.</pre>
+
+<p>
+
+<p>aValue can be empty if the option is unset or if the option is an optional string. Optional strings are documented with the type str | None in the Configuration Options table.
+
+<p>On success, the string must be released with free(value) if it's not nil.
 
 <p></p>
 </td></tr>
@@ -2261,6 +2269,8 @@ body { margin: 0.5em; }
 
 
 <p>Set a string configuration option.
+
+<p>Options documented with the type str | None in the Configuration Options table can be set to nil.
 
 <p>Return True on success.
 

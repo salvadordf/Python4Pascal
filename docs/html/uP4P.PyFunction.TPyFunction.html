@@ -189,6 +189,8 @@ body { margin: 0.5em; }
 
 <p>This is normally a string containing the module name, but can be set to any other object by Python code.
 
+<p>In the free-threaded build, if the attribute may be modified concurrently, convert the borrowed reference to a strong reference with TPy.XNewRef() immediately, before calling any other Python API. The same applies to YPyFunction.GET_MODULE().
+
 <p></p>
 </td></tr>
 </table>

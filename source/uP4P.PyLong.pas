@@ -211,6 +211,9 @@ type
       /// <para>0 will never be returned.</para>
       /// <para>Values are always copied as two's-complement.</para>
       /// </summary>
+      /// <remarks>
+      /// <para><see href="https://docs.python.org/3.15/c-api/long.html#c.PyLong_AsNativeBytes">See the article about PyLong_AsNativeBytes for more details.</see></para>
+      /// </remarks>
       class function AsNativeBytes(const obj: IPyObject; buffer: Pointer; n_bytes: Py_ssize_t; flags: integer): Py_ssize_t;
       /// <summary>
       /// <para>If obj is an instance of PyLongObject or its subtype, return 1

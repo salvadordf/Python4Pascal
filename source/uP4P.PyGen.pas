@@ -18,7 +18,11 @@ uses
 
 type
   /// <summary>
-  /// Helper class for all PyGen_* methods.
+  /// <para>Helper class for all PyGen_* methods.</para>
+  /// <para>Generator objects are what Python uses to implement generator
+  /// iterators. They are normally created by calling a generator function,
+  /// rather than explicitly calling TPyGen.New() or
+  /// TPyGen.NewWithQualName().</para>
   /// </summary>
   /// <remarks>
   /// <para><see href="https://docs.python.org/3/c-api/gen.html#generator-objects">See the article about Generator Objects.</see></para>

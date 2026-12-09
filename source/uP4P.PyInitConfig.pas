@@ -200,9 +200,16 @@ type
       /// </summary>
       function GetInt(const aName: string; var aValue: int64): boolean;
       /// <summary>
-      /// <para>Get a string configuration option as string.</para>
-      /// <para>Set aValue, and return True on success.</para>
-      /// <para>Set an error in config and return False on error.</para>
+      /// <para>Get a string configuration option as a string.</para>
+      /// <code>
+      /// - Set aValue, and return True on success.
+      /// - Set an error in config and return False on error.
+      /// </code>
+      /// <para>aValue can be empty if the option is unset or if the option is
+      /// an optional string. Optional strings are documented with the type
+      /// str | None in the Configuration Options table.</para>
+      /// <para>On success, the string must be released with free(value) if
+      /// it's not nil.</para>
       /// </summary>
       function GetStr(const aName: string; var aValue: string): boolean;
       /// <summary>
@@ -225,6 +232,8 @@ type
       function SetInt(const aName: string; aValue: int64): boolean;
       /// <summary>
       /// <para>Set a string configuration option.</para>
+      /// <para>Options documented with the type str | None in the
+      /// Configuration Options table can be set to nil.</para>
       /// <para>Return True on success.</para>
       /// <para>Set an error in config and return False on error.</para>
       /// </summary>

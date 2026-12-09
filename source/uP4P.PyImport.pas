@@ -245,14 +245,12 @@ type
       /// </summary>
       class procedure SetLazyImportsMode(mode: PyImport_LazyImportsMode);
       /// <summary>
-      /// <para>Sets the current lazy imports filter. The filter should be
-      /// a callable that will receive (importing_module_name,
-      /// imported_module_name, [fromlist]) when an import can potentially
-      /// be lazy. The imported_module_name value is the resolved module name,
-      /// so lazy from .spam import eggs passes package.spam. The callable
-      /// must return True if the import should be lazy and False otherwise.
-      /// <para>Return True on success and False with an exception set
-      /// otherwise.</para>
+      /// <para>Set the lazy import filter for the current interpreter. The
+      /// filter must be a callable, nil, or Py_None. Use nil or Py_None to
+      /// clear the filter. The callable receives three positional arguments:
+      /// (importing_module_name, imported_module_name, fromlist).
+      /// See sys.set_lazy_imports_filter() for the arguments and filter
+      /// behavior.</para>
       /// <para>Added in version 3.15.</para>
       /// </summary>
       class function SetLazyImportsFilter(const filter: IPyObject): boolean;
